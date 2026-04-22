@@ -35,7 +35,7 @@ df_final = df_limpo.groupby('data').agg({
     'litros': 'sum',       
 }).reset_index()
 
-# AGORA SIM: Como garantimos que km_rodado e litros são números, a divisão vai funcionar
+
 df_final['km_por_litro'] = df_final['km_rodado'] / df_final['litros']
 df_final = df_final.dropna()
 
