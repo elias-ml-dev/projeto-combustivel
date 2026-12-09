@@ -1,34 +1,162 @@
-# ⛽ Previsão de Consumo: Dash de Eficiência
 
-Este projeto utiliza **Inteligência Artificial** para prever o rendimento de combustível (km/l) com base na distância percorrida. Diferente de projetos acadêmicos comuns, este modelo foi treinado com **dados reais coletados do meu carro próprio**, refletindo o comportamento de consumo em cenários reais do cotidiano.
+# ⛽ Previsão de Consumo de Combustível
 
-## 🖥️ Gráfico de Correlação
-![Gráfico de Correlação](grafico_ia_tecnico.png)
+Projeto de análise de dados e Machine Learning desenvolvido para estimar a eficiência de consumo de combustível (km/l) com base na distância percorrida.
 
-## 🚀 Tecnologias Utilizadas
-* **Python 3.11+**
-* **Poetry** (Gestão profissional de dependências)
-* **Scikit-Learn** (Modelo de Regressão Linear)
-* **Pandas & NumPy** (Processamento e limpeza de dados)
-* **Streamlit** (Interface interativa e Dashboard)
-* **Plotly** (Gráficos dinâmicos com tema Dark)
+O projeto utiliza dados reais de abastecimento do meu próprio veículo, aplicando conceitos de processamento de dados, análise exploratória, regressão linear e desenvolvimento de dashboards interativos.
 
-## 🧠 Desafios Técnicos & Engenharia de Dados
-Para garantir a precisão da IA com dados de uso real, apliquei as seguintes técnicas:
-- **Consolidação de Registros:** Lógica de agrupamento (`groupby`) para tratar múltiplos abastecimentos no mesmo dia, somando litros e distâncias para evitar distorções.
-- **Tratamento de Datas Mistas:** Uso de parsing robusto para lidar com diferentes padrões de data no arquivo CSV.
-- **Normalização:** Conversão de formatos brasileiros (vírgula para ponto) e remoção de outliers.
-- **Análise de Correlação:** Identificação de que o consumo é influenciado por variáveis externas (trânsito, ar-condicionado), explicando a dispersão nos dados.
+## 🎯 Objetivos
 
-## 🤔 Diagnóstico da IA (e do meu bolso)
-Como os gráficos e a média demonstram, o modelo confirmou cientificamente o que eu já sentia no bolso: meu carro não apenas consome combustível, ele tem um estilo de vida de "open bar". 
+- Aplicar técnicas de limpeza e transformação de dados.
+- Explorar a relação entre distância percorrida e eficiência de combustível.
+- Implementar um modelo de Regressão Linear.
+- Desenvolver uma interface interativa para visualização de dados e previsões.
+- Consolidar conhecimentos em Python, Engenharia de Dados e Machine Learning.
 
-A eficiência está tão baixa que a IA quase sugeriu uma intervenção mecânica. O engraçado é que **eu não bebo**, mas o meu carro compensa por nós dois; ele degusta o tanque como se estivesse em um feriado prolongado! ⛽😭
+## 📊 Dashboard Interativo
 
-## 🎓 Estado do Projeto & Evolução
-Atualmente sou **estudante de Inteligência Artificial e Machine Learning**, e este projeto é um laboratório prático para aplicar conceitos de limpeza de dados e modelos preditivos. O uso da Regressão Linear serve como base para entender a relação entre variáveis, com planos futuros de migrar a análise para **Jupyter Notebooks** e testar modelos mais complexos.
+O dashboard foi desenvolvido com Streamlit e permite:
 
-## 📊 Como rodar o projeto
-1. Instale as dependências com o Poetry:
-   ```bash
-   poetry install
+- Simular uma distância a ser percorrida.
+- Visualizar a estimativa de rendimento em km/l.
+- Analisar os dados históricos de abastecimento.
+- Visualizar a linha de tendência do modelo de Regressão Linear.
+
+![Dashboard](reports/figures/print_dashboard.png)
+
+## 📈 Análise de Dados
+
+Gráfico de dispersão com os dados reais de abastecimento e a linha de tendência gerada pelo modelo de Regressão Linear.
+
+![Gráfico de Regressão Linear](reports/figures/grafico_ia_tecnico.png)
+
+## 🛠️ Tecnologias Utilizadas
+
+| Tecnologia | Finalidade |
+|---|---|
+| Python | Linguagem de programação |
+| Pandas | Manipulação e tratamento de dados |
+| NumPy | Operações numéricas |
+| Scikit-learn | Treinamento e previsão do modelo |
+| Matplotlib | Visualização de dados |
+| Plotly | Gráficos interativos |
+| Streamlit | Desenvolvimento do dashboard |
+| Poetry | Gerenciamento de dependências |
+| Git e GitHub | Controle de versão |
+
+## 🔄 Etapas do Projeto
+
+### 1. Extração dos dados
+
+Carregamento dos registros de abastecimento armazenados em um arquivo CSV.
+
+### 2. Tratamento e transformação
+
+- Remoção de colunas desnecessárias.
+- Conversão de valores para formatos numéricos.
+- Padronização dos formatos de datas.
+- Tratamento de valores ausentes.
+- Filtragem de valores fora do intervalo de eficiência definido.
+- Agrupamento dos registros por data.
+- Recálculo da eficiência de combustível (km/l).
+
+### 3. Treinamento do modelo
+
+Implementação de um modelo de Regressão Linear utilizando a biblioteca Scikit-learn.
+
+- Variável independente (X): distância percorrida em quilômetros.
+- Variável dependente (y): eficiência de combustível em km/l.
+- Algoritmo: Linear Regression.
+
+### 4. Visualização dos resultados
+
+Apresentação dos dados históricos e das estimativas do modelo por meio de gráficos e de um dashboard interativo.
+
+## 📁 Estrutura do Projeto
+
+```text
+projeto-combustivel/
+├── app/
+│   └── app.py
+├── data/
+│   └── raw/
+│       └── carro_combustivel.csv
+├── src/
+│   └── treinamento.py
+├── reports/
+│   └── figures/
+│       ├── grafico_ia_tecnico.png
+│       └── print_dashboard.png
+├── README.md
+├── poetry.lock
+└── pyproject.toml
+```
+
+## ⚙️ Como Executar o Projeto
+
+### 1. Clonar o repositório
+
+```bash
+git clone https://github.com/elias-ml-dev/projeto-combustivel.git
+cd projeto-combustivel
+```
+
+### 2. Instalar as dependências
+
+```bash
+poetry install
+```
+
+### 3. Executar o treinamento
+
+```bash
+poetry run python src/treinamento.py
+```
+
+### 4. Executar o dashboard
+
+```bash
+poetry run streamlit run app/app.py
+```
+
+## ⚠️ Limitações do Modelo
+
+Atualmente, o modelo utiliza apenas a distância percorrida como variável de entrada.
+
+Entretanto, a eficiência de combustível pode ser influenciada por outros fatores, como:
+
+- Condições de trânsito.
+- Velocidade média.
+- Estilo de condução.
+- Condições mecânicas do veículo.
+- Utilização do ar-condicionado.
+
+As previsões possuem caráter experimental e educacional. O desempenho do modelo ainda precisa ser avaliado por meio de métricas e dados de teste.
+
+## 📌 Próximas Melhorias
+
+- [x] Coleta de dados reais.
+- [x] Limpeza e transformação dos dados.
+- [x] Implementação da Regressão Linear.
+- [x] Desenvolvimento do dashboard interativo.
+- [x] Organização da estrutura do repositório.
+- [ ] Modularização do código.
+- [ ] Separação dos dados de treinamento e teste.
+- [ ] Implementação das métricas MAE, RMSE e R².
+- [ ] Exploração de novas variáveis.
+- [ ] Comparação com outros modelos de regressão.
+- [ ] Publicação do dashboard online.
+
+## 📚 Sobre o Projeto
+
+Este projeto faz parte da minha jornada de aprendizado em Inteligência Artificial, Machine Learning e Engenharia de Dados, com foco na aplicação prática dos conhecimentos adquiridos durante minha formação.
+
+## 👨‍💻 Autor
+
+**Elias Santos Silva**
+
+Graduando em Inteligência Artificial e Machine Learning  
+Estudante de Técnico em Desenvolvimento de Sistemas
+
+- [LinkedIn](https://linkedin.com/in/elias-santos-dev)
+- [GitHub](https://github.com/elias-ml-dev)

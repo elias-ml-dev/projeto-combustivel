@@ -2,11 +2,16 @@ import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
 from sklearn.linear_model import LinearRegression
+from pathlib import Path
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+DATA_PATH = BASE_DIR / "data" / "raw" / "carro_combustivel.csv"
+FIGURE_PATH = BASE_DIR / "reports" / "figures" / "grafico_ia_tecnico.png"
 
 # ==============================================================================
 # 1. CARREGAMENTO E LIMPEZA
 # ==============================================================================
-df = pd.read_csv('carro_combustivel.csv', sep=None, engine='python', on_bad_lines='skip')
+df = pd.read_csv(DATA_PATH, sep=None, engine='python', on_bad_lines='skip')
 df = df.loc[:, ~df.columns.str.contains('^Unnamed')]
 df.columns = df.columns.str.strip()
 
@@ -61,5 +66,5 @@ plt.plot(df_final['km_rodado'], modelo.predict(X), color='red', label='Linha IA'
 plt.title('Análise de Eficiência: Distância vs Consumo')
 plt.legend()
 plt.grid(True, alpha=0.3)
-plt.savefig('grafico_ia_tecnico.png')
+plt.savefig(FIGURE_PATH)
 plt.show()
